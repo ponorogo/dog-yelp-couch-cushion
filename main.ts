@@ -3,8 +3,10 @@ import { join } from "node:path";
 
 const MAX_CHARS = 199;
 
+// Angle: melodramatic owner — narrates his dog's walks to strangers,
+// apologizes to chairs, and cries at dog videos while his real dog sleeps on his feet.
 const line =
-  "★★★★☆ He hides my ball under the couch cushion, calls it 'lost,' then applauds when I find it. Rent is one chewed sock a week; he leaves the hallway light on for my 3 a.m. patrol. Returning nightly.";
+  "★★★★☆ He narrates my walks to strangers, apologizes to chairs he bumps, and cries at videos of dogs while a real one sleeps on his feet. Dinner's punctual. I stay for the warm spot and the drama.";
 
 // Validation: the entry must be exactly one non-empty line of
 // 1-MAX_CHARS (199) characters. Count by code points
