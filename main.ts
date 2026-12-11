@@ -1,34 +1,36 @@
+// Sudut entri: ulasan bintang empat dari sudut pandang anjing
+// terhadap pemiliknya — kebiasaan manusianya yang canggung dan
+// dramatis dinilai seperti ulasan restoran, lalu ditutup alasan
+// sederhana kenapa ia tetap tinggal: tempat hangat dan dramanya.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Angle: melodramatic owner — narrates his dog's walks to strangers,
-// apologizes to chairs he bumps, and cries at dog videos while his
-// real dog sleeps on his feet. Four stars, staying for the drama.
-const MAX_CHARS = 199;
-
-const line =
+const ENTRY =
   "★★★★☆ He narrates my walks to strangers, apologizes to chairs he bumps, and cries at videos of dogs while a real one sleeps on his feet. Dinner's punctual. I stay for the warm spot and the drama.";
 
-// Validation: exactly one non-empty line of 1-MAX_CHARS characters,
-// counted by code points so each star counts as one character.
-if (line.includes("\n") || line.includes("\r")) {
-  console.error("Invalid entry: must be exactly one line (no CR/LF).");
-  process.exit(1);
-}
+// Validasi sebelum menulis: entri wajib tepat satu baris, tidak
+// kosong, dan panjangnya 1 sampai 199 karakter code point.
+// Hitungan memakai spread agar simbol bintang dihitung per
+// code point, bukan per byte atau unit UTF-16.
+const codePointCount = [...ENTRY].length;
+const isSingleLine = !/[\r\n]/.test(ENTRY);
+const isNonEmpty = ENTRY.trim().length > 0;
+const isWithinLimit = codePointCount >= 1 && codePointCount <= 199;
 
-const charCount = [...line].length;
-if (charCount < 1 || charCount > MAX_CHARS) {
+if (!isSingleLine || !isNonEmpty || !isWithinLimit) {
   console.error(
-    `Invalid entry: must be 1-${MAX_CHARS} characters, got ${charCount}.`,
+    `Entri tidak valid: ${codePointCount} karakter code point, ` +
+      `satu baris=${isSingleLine}, tidak kosong=${isNonEmpty}.`,
   );
   process.exit(1);
 }
 
-if (line.trim().length === 0) {
-  console.error("Invalid entry: must not be whitespace-only.");
-  process.exit(1);
-}
-
+// Folder keluaran mengikuti env bila disetel, selain itu /output.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), `${line}\n`, "utf8");
+writeFileSync(join(outputDir, "entry.txt"), `${ENTRY}\n`, "utf8");
+
+console.log(`entry.txt ditulis (${codePointCount} karakter code point).`);
+
+// Ia bertahan bukan karena pemiliknya sempurna, tapi karena kehangatannya selalu bisa diandalkan.
