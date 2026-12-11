@@ -1,17 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Angle: melodramatic owner — narrates his dog's walks to strangers,
+// apologizes to chairs he bumps, and cries at dog videos while his
+// real dog sleeps on his feet. Four stars, staying for the drama.
 const MAX_CHARS = 199;
 
-// Angle: melodramatic owner — narrates his dog's walks to strangers,
-// apologizes to chairs, and cries at dog videos while his real dog sleeps on his feet.
 const line =
   "★★★★☆ He narrates my walks to strangers, apologizes to chairs he bumps, and cries at videos of dogs while a real one sleeps on his feet. Dinner's punctual. I stay for the warm spot and the drama.";
 
-// Validation: the entry must be exactly one non-empty line of
-// 1-MAX_CHARS (199) characters. Count by code points
-// ([...line].length) so each star
-// (★ / ☆) counts as a single character.
+// Validation: exactly one non-empty line of 1-MAX_CHARS characters,
+// counted by code points so each star counts as one character.
 if (line.includes("\n") || line.includes("\r")) {
   console.error("Invalid entry: must be exactly one line (no CR/LF).");
   process.exit(1);
